@@ -2,10 +2,22 @@
 ## POST api/v1/profiles/createprofile/
 ### Descrição
 Este endpoint é usado para criar um novo perfil de usuário. Ele recebe dados como email, senha, nome, etc., e cria uma nova conta no sistema. Se o registro for bem-sucedido, ele retorna imediatamente um par de tokens de acesso (access token) e de refresh (refresh token) para que o usuário possa fazer login automaticamente após o cadastro.
+### Exemplo de Entrada
 ```
-Teste
+{
+	"name":"User",
+	"email": "user@gmail.com",
+	"password": "senhadousuario123@",
+	"password2": "senhadousuario123@"
+}
 ```
-
+### Exemplo Saída
+```
+{
+	"DashboardProfileAccess": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU0MzY3MDI1LCJpYXQiOjE3NTQzNjM0MjUsImp0aSI6IjY0NTJjNjdmYjk0ZDQ1MDVhZDJmMmY2NzdhMDE4MjMyIiwidXNlcl9pZCI6OH0.tKMpFmQX07NTQfKd3BccEd-sZxPeEM4ULl8fC9XN98A",
+	"DashboardProfileRefresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NTIyNzQyNSwiaWF0IjoxNzU0MzYzNDI1LCJqdGkiOiI4OTA2ZGEyN2RkMWY0MGZmOTZjM2I1N2IyMjU5MDljOSIsInVzZXJfaWQiOjh9.LKmfcRdp9lXQN8hCUEK5Pshxav7eeKcOO0KrqlE_rf8"
+}
+```
 ## POST api/v1/profiles/token/
 ### Descrição
 Este é o endpoint de login. Ele aceita as credenciais de um usuário (geralmente email e senha) e, se válidas, retorna um novo par de tokens JWT (JSON Web Token). O access token é usado para autenticar as requisições subsequentes do usuário, e o refresh token é usado para obter um novo access token quando o atual expirar.
