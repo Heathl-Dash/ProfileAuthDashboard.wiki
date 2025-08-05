@@ -1,0 +1,1 @@
+# Bem vindo a Wiki, está wiki serve para todos os repositorios/serviços do sistema
