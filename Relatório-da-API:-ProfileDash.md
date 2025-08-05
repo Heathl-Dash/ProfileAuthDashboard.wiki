@@ -84,7 +84,7 @@ Esta rota é usada para verificar a existência e a permissão de acesso a um pe
 ```
 ## DELETE api/v1/profiles/destroyprofile/
 ### Descrição
-Permite que um usuário exclua seu próprio perfil. Assim como o endpoint de recuperação, ele usa o token de autenticação para identificar o usuário, garantindo que ninguém possa excluir o perfil de outra pessoa. Retorna 204 se funcionar corretamente,.
+Permite que um usuário exclua seu próprio perfil. Assim como o endpoint de recuperação, ele usa o token de autenticação para identificar o usuário, garantindo que ninguém possa excluir o perfil de outra pessoa. Retorna 204 se funcionar corretamente.
 
 ## PATCH api/v1/profiles/updateprofile/
 ### Descrição
@@ -111,3 +111,17 @@ Este endpoint é usado para atualizar as informações do perfil do usuário aut
 	"imc_degree": "0"
 }
 ```
+## POST /api/v1/logout/
+### Descrição
+Faz o _logout_ da conta atual. A rota retorna 201 se correto.
+
+## POST /api/v1/profiles/googlelogin/
+### Descrição
+Carrega o token fornecido pelo Google e traduz ele para o token da aplicação, podendo ser reutilizado na rota de criação do usuário.
+### Exemplo de entrada 
+```
+{
+"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU0MzY3MDI1LCJpYXQiOjE3NTQzNjM0MjUsImp0aSI6IjY0NTJjNjdmYjk0ZDQ1MDVhZDJmMmY2NzdhMDE4MjMyIiwidXNlcl9pZCI6OH0.tKMpFmQX07NTQfKd3BccEd-sZxPeEM4ULl8fC9XN98A"
+}
+```
+### Exemplo de saída
