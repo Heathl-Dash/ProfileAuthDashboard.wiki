@@ -125,3 +125,9 @@ Carrega o token fornecido pelo Google e traduz ele para o token da aplicação, 
 }
 ```
 ### Exemplo de saída
+```
+{
+	"DashboardProfileRefresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NTE5NDY5OSwiaWF0IjoxNzU0MzMwNjk5LCJqdGkiOiI5NGJmMzUxMTk0OTQ0Nzc2OGFiMWQ1YTQzZTZiZGJiMyIsInVzZXJfaWQiOjF9.4wcjme8ifDv8N3bQenn3RJ1wNf6XyQ1dSzo-hhECv-0",
+	"DashboardProfileAccess": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU0MzM0Mjk5LCJpYXQiOjE3NTQzMzA2OTksImp0aSI6ImExYjA2MDZiYzAxNDQyZTBhNjU3NzRkMjNjNmQxNjc3IiwidXNlcl9pZCI6MX0.-CpzeP_Y64qheIm2uewoOLaMRN2yOrtvKdfNnFtoPvM"
+}
+```
