@@ -109,4 +109,5 @@ Este endpoint é usado para atualizar as informações do perfil do usuário aut
 	"calc_IMC": 22.72,
 	"imc_classification": "Normal",
 	"imc_
+}
 ```
