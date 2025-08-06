@@ -128,7 +128,7 @@ não retorna nada
 ## Habits
 Endpoints para gerenciar os hábitos de um usuário.
 
-`GET /habits/`
+`GET /habit/`
 
 Retorna uma lista de hábitos do usuário.
 
@@ -152,11 +152,11 @@ JSON
 }
 ```
 
-`GET /habits/export/`
+`GET /habit/export/`
 
-Retorna uma lista de hábitos do usuário.
+Retorna uma planilha de habitos
 
-- **Descrição:** Lista todos os hábitos criados pelo usuário. É possível filtrar por hábitos positivos, negativos ou ambos.
+- **Descrição:** endpoint que retorna uma planilha com os habitos do usuário organizados
 
 - **Parâmetros de Query:**
 
@@ -166,7 +166,7 @@ Retorna uma lista de hábitos do usuário.
 Saída (200 OK):
 - A saída é um arquivo de planilha (podendo ser .csv ou .xlsx).
 
-`POST /habits/`
+`POST /habit/`
 
 Cria um novo hábito para o usuário.
 
@@ -187,6 +187,10 @@ Saída (201 Created):
 
 Retorna o objeto HabitRead do hábito criado.
 
+**Erros**
+
+- -400 Bad Request: o hábito deve ser positivo, negativo ou misto.
+
 JSON
 
 ```
@@ -204,7 +208,7 @@ JSON
 ```
 
 
-`GET /habits/{habit_id}`
+`GET /habit/{habit_id}`
 
 Obtém um hábito específico por ID.
 
@@ -224,7 +228,7 @@ Obtém um hábito específico por ID.
 
 -403 se o hábito não pertencer ao usuário.
 
-`PATCH /habits/{habit_id}`
+`PATCH /habit/{habit_id}`
 
 Atualiza um hábito existente.
 
@@ -254,7 +258,7 @@ Retorna o objeto HabitRead do hábito atualizado.
 
 -403 se o hábito não pertencer ao usuário.
 
-`DELETE /habits/{habit_id}`
+`DELETE /habit/{habit_id}`
 
 Deleta um hábito por ID.
 
@@ -274,7 +278,7 @@ Retorna uma resposta vazia.
 
 -403 se o hábito não pertencer ao usuário.
 
-`PATCH /habits/{habit_id}/add-positive-counter`
+`PATCH /habit/{habit_id}/add-positive-counter`
 
 Incrementa o contador positivo de um hábito.
 
@@ -286,17 +290,15 @@ Incrementa o contador positivo de um hábito.
 
 Saída (200 OK):
 
-Retorna o objeto HabitRead do hábito com o contador atualizado.
+Retorna o objeto Habit do hábito com o contador atualizado.
 
 **Erros:**
-
--400 Bad Request: o hábito deve ser positivo, negativo ou misto.
 
 -404 Not Found: Se o hábito não for encontrado 
 
 -403 se o hábito não pertencer ao usuário.
 
-`PATCH /habits/{habit_id}/add-negative-counter`
+`PATCH /habit/{habit_id}/add-negative-counter`
 
 Incrementa o contador negativo de um hábito.
 
@@ -307,3 +309,144 @@ Incrementa o contador negativo de um hábito.
    - habit_id (int): O ID do hábito.
 
 Saída (200 OK):
+
+**Erros:**
+
+-404 Not Found: Se o hábito não for encontrado 
+
+-403 se o hábito não pertencer ao usuário.
+
+## To-Dos (Tarefas)
+Endpoints para gerenciar listas de tarefas.
+
+`GET /todo/`
+
+Lista todas as tarefas do usuário.
+
+- **Descrição:** Retorna uma lista de todas as tarefas de um usuário, com opções de paginação.
+
+Saída (200 OK):
+
+Retorna uma lista de objetos ToDoRead.
+
+`GET /todo/export/`
+
+Retorna uma planilha de todos
+
+- **Descrição:** endpoint que retorna uma planilha com os todos do usuário organizados
+
+- **Parâmetros de Query:**
+
+  - formato(opcional, str): pode ser csv ou xlsx, define qual formato de saida da planilha, a saida padrão é ".csv".
+
+
+Saída (200 OK):
+- A saída é um arquivo de planilha (podendo ser .csv ou .xlsx).
+
+`GET /todo/{todo_id}`
+
+Obtém uma tarefa específica por ID.
+
+
+Saída (200 OK):
+
+Retorna o objeto ToDoRead da tarefa.
+
+**Erros:**
+
+-404 Not Found: Se o hábito não for encontrado 
+
+-403 se o hábito não pertencer ao usuário.
+
+`POST /todo`
+
+Cria uma nova tarefa.
+
+- **Descrição:** Cria uma nova tarefa e a associa ao usuário.
+
+- **Entrada (Corpo da Requisição):**
+
+Um objeto ToDoCreate.
+
+JSON
+
+```
+{
+  "title": "Pagar contas",
+  "description": "Pagar aluguel e internet"
+}
+```
+Saída (201 Created):
+
+Retorna o objeto ToDoRead da tarefa criada.
+
+`PATCH /todo/{todo_id}`
+
+Atualiza uma tarefa existente.
+
+- **Descrição:** Atualiza parcialmente os dados de uma tarefa.
+
+- **Parâmetros de Caminho:**
+
+  - todo_id (int): O ID da tarefa.
+
+- **Entrada (Corpo da Requisição):**
+
+Um objeto ToDoUpdate. Os campos são opcionais.
+
+JSON
+
+```
+{
+  "title": "Pagar contas (atualizado)",
+  "done": true
+}
+```
+Saída (200 OK):
+
+Retorna o objeto ToDoRead da tarefa atualizada.
+
+**Erros:**
+
+-404 Not Found: Se o hábito não for encontrado 
+
+-403 se o hábito não pertencer ao usuário.
+
+`DELETE /todo/{todo_id`
+
+Deleta uma tarefa por ID.
+
+- **Descrição:** Remove uma tarefa do banco de dados.
+
+- **Parâmetros de Caminho:**
+
+  - todo_id (int): O ID da tarefa a ser deletada.
+
+Saída (204 No Content):
+
+Retorna uma resposta vazia.
+
+**Erros:**
+
+-404 Not Found: Se o hábito não for encontrado 
+
+-403 se o hábito não pertencer ao usuário.
+
+`PATCH /todo/{todo_id}/done-toggle`
+Alterna o status de conclusão de uma tarefa.
+
+- **Descrição:** Marca a tarefa como concluída ou a desmarca, criando ou deletando um registro no histórico de conclusões.
+
+- **Parâmetros de Caminho:**
+
+  - todo_id (int): O ID da tarefa.
+
+Saída (200 OK):
+
+Retorna o objeto ToDoRead com o status done atualizado.
+
+**Erros:**
+
+-404 Not Found: Se o hábito não for encontrado 
+
+-403 se o hábito não pertencer ao usuário.
