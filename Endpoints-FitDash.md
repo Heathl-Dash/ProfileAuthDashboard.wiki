@@ -106,3 +106,178 @@ Saída (200 ok)
 deleta um objeto especifico fitdata
 - **Descrição:** consulta o banco de dados, deletando um objeto fitdata, o objeto é pego pelo valor de id e é deletado se, e somente se pertencer ao usuário logado.
 Saída (sem retorno)
+
+## Habits
+Endpoints para gerenciar os hábitos de um usuário.
+
+`GET /habits/`
+
+Retorna uma lista de hábitos do usuário.
+
+- **Descrição:** Lista todos os hábitos criados pelo usuário. É possível filtrar por hábitos positivos, negativos ou ambos.
+
+Saída (200 OK):
+
+JSON
+
+```
+{
+  "title": "Ler um livro",
+  "description": "Ler 30 minutos por dia",
+  "positive": true,
+  "negative": false,
+  "positive_count": 5,
+  "negative_count": 0,
+  "user_id": 1,
+  "id": 1,
+  "created": "2025-08-05T12:00:00"
+}
+```
+
+`GET /habits/export/`
+
+Retorna uma lista de hábitos do usuário.
+
+- **Descrição:** Lista todos os hábitos criados pelo usuário. É possível filtrar por hábitos positivos, negativos ou ambos.
+
+- **Parâmetros de Query:**
+
+  - formato(opcional, str): pode ser csv ou xlsx, define qual formato de saida da planilha, a saida padrão é ".csv".
+
+
+Saída (200 OK):
+- A saída é um arquivo de planilha (podendo ser .csv ou .xlsx).
+
+`POST /habits/`
+
+Cria um novo hábito para o usuário.
+
+- **Descrição:** Cria um novo hábito e o associa ao usuário logado.
+
+- **Entrada (Corpo da Requisição):**
+
+JSON
+```
+{
+  "title": "Parar de fumar",
+  "description": "Evitar cigarros",
+  "positive": false,
+  "negative": true
+}
+```
+Saída (201 Created):
+
+Retorna o objeto HabitRead do hábito criado.
+
+JSON
+
+```
+{
+  "title": "Parar de fumar",
+  "description": "Evitar cigarros",
+  "positive": false,
+  "negative": true,
+  "positive_count": 0,
+  "negative_count": 0,
+  "user_id": 1,
+  "id": 2,
+  "created": "2025-08-05T12:05:00"
+}
+```
+
+
+`GET /habits/{habit_id}`
+
+Obtém um hábito específico por ID.
+
+- **Descrição:** Busca um único hábito pelo seu ID. O hábito deve pertencer ao usuário logado.
+
+- **Parâmetros de Caminho:**
+
+  - habit_id (int): O ID do hábito.
+
+  - Saída (200 OK):
+
+  - Retorna o objeto HabitRead do hábito encontrado.
+
+**Erros:**
+
+404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+
+`PATCH /habits/{habit_id}`
+
+Atualiza um hábito existente.
+
+**Descrição**: Atualiza parcialmente os dados de um hábito.
+
+- **Parâmetros de Caminho:**
+
+  - habit_id (int): O ID do hábito a ser atualizado.
+
+- **Entrada (Corpo da Requisição):**
+
+JSON
+
+```
+{
+  "title": "Parar de fumar (versão atualizada)",
+  "description": "Resistir à vontade de fumar"
+}
+```
+Saída (200 OK):
+
+Retorna o objeto HabitRead do hábito atualizado.
+
+**Erros:**
+
+404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+
+`DELETE /habits/{habit_id}`
+
+Deleta um hábito por ID.
+
+- **Descrição:** Remove um hábito do banco de dados. O hábito deve pertencer ao usuário logado.
+
+- **Parâmetros de Caminho:**
+
+- habit_id (int): O ID do hábito a ser deletado.
+
+Saída (204 No Content):
+
+Retorna uma resposta vazia.
+
+**Erros:**
+
+404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+
+`PATCH /habits/{habit_id}/add-positive-counter`
+
+Incrementa o contador positivo de um hábito.
+
+- **Descrição:** Aumenta o contador positive_count de um hábito.
+
+- **Parâmetros de Caminho:**
+
+  - habit_id (int): O ID do hábito.
+
+Saída (200 OK):
+
+Retorna o objeto HabitRead do hábito com o contador atualizado.
+
+**Erros:**
+
+400 Bad Request: Se o hábito não estiver marcado como positivo ou misto.
+
+404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+
+`PATCH /habits/{habit_id}/add-negative-counter`
+
+Incrementa o contador negativo de um hábito.
+
+- **Descrição:** Aumenta o contador negative_count de um hábito.
+
+- **Parâmetros de Caminho:**
+
+   - habit_id (int): O ID do hábito.
+
+Saída (200 OK):
