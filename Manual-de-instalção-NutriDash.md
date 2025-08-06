@@ -50,8 +50,8 @@ Em seguida para ativá-los
 docker compose up -d
 ```
 ## Uso
-Essa API pode ser utilizada na porta `8001` da aplicação em seu `localhost`, tendo _swagger_ para checagem de todas as rotas disponíveis no endpoint com final `/docs`
+Essa API pode ser utilizada na porta `8001` da aplicação em seu `localhost`, tendo _swagger_ para checagem de todas as rotas disponíveis no endpoint com final `/docs`.
 
-*Link completo:*`localhost:8001/docs/`
+*Link completo:*`localhost:8001/docs/`.
 
-Para manual completo dessa API acesse a página da wiki [Endpoints NutriDash](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/EndPoints-de-NutriDash)
+Para manual completo dessa API acesse a página da wiki [Endpoints NutriDash](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/EndPoints-de-NutriDash).
