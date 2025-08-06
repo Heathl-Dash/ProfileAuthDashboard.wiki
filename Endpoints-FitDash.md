@@ -27,6 +27,28 @@ JSON
 ...
 ]
 ```
+
+`GET /fitdata/week/`
+Retorna uma lista contendo os dados de atividades físicas do usuário da semana anterior
+
+**Descrição**: Lista os dados de atividades físicas do usuário, agrupados por dia, esses dados são consultados a partir de uma view materializada contendo apenas dados da semana anterior
+
+Saída (200 OK):
+JSON
+```
+[
+{
+        "id": 5,
+        "steps": 20,
+        "distance": "20.00",
+        "burned_calories": "107.3100",
+        "user_id": 8,
+        "fit_date": "2025-06-30"
+},
+...
+]
+```
+
 `POST /fitdata/`
 
 adicionar dados de atividades físicas praticadas pelo usuário em um dia.
@@ -60,3 +82,27 @@ JSON
 ```
 
 Saida (200 ok)
+
+`PATCH /fitdata/{fitdata_id}/`
+atualiza um objeto especifico fitdata
+- **Descrição:** consulta o banco de dados, atualizando os dados de um objeto fitdata, o objeto é pego pelo valor de id e atualizado se, e somente se pertencer ao usuario logado
+- **Entrada (Corpo da Requisição):**
+JSON
+```
+{
+        "id": 5,
+        "steps": 20,
+        "distance": "20.00",
+        "burned_calories": "107.3100",
+        "user_id": 8,
+        "fit_date": "2025-06-30"
+}
+```
+
+Saída (200 ok)
+
+
+`DELETE /fitdata/{fitdata_id}/`
+deleta um objeto especifico fitdata
+- **Descrição:** consulta o banco de dados, deletando um objeto fitdata, o objeto é pego pelo valor de id e é deletado se, e somente se pertencer ao usuário logado.
+Saída (sem retorno)
