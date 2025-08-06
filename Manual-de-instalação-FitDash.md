@@ -1,6 +1,6 @@
 # Manual da API FitDash
 ## Requerimentos
-Para o funcionamento integral da API FitDashé necessária a instalação das seguintes tecnologias:
+Para o funcionamento integral da API FitDashe necessária a instalação das seguintes tecnologias:
 * Python
 * Docker & Docker compose
 ## Instalação
@@ -40,4 +40,4 @@ Em seguida, para ativá-los:
 docker compose up -d
 ```
 
-Para informação completa sobre, acesse o manual da wiki[Endpoints FitDashboard](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/Endpoints-ProfileDash)
+Para informação completa sobre, acesse o manual da wiki[Endpoints FitDashboard](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/Endpoints-FitDash)
