@@ -5,7 +5,7 @@ Para o funcionamento integral da API é necessária a instalação das seguintes
 * Docker & Docker compose
 ## Instalação
 ### Criação das networks
-Para a comunicação entre os demais componentes dos sistemas é necessário que eles fiquem conectados via _ networks_(redes) Docker, para isso, rode as seguintes linhas. 
+Para a comunicação entre os demais componentes dos sistemas é necessário que eles fiquem conectados via _networks_(redes) Docker, para isso, rode as seguintes linhas. 
 ```
 docker create network gateway-shared-net
 docker create network rabbit-MQ-extern-network 
@@ -22,6 +22,7 @@ docker compose up -d
 ```
 ## Uso
 Essa API pode ser utilizada na porta `8001` da aplicação em seu `localhost`, tendo _swagger_ para checagem de todas as rotas disponíveis no endpoint com final `/docs`
-`localhost:8001/docs/`
+
+*Link completo:*`localhost:8001/docs/`
 
 Para manula completo dessa API acesse a página da wiki [Endpoints NutriDash](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/EndPoints-de-NutriDash)
