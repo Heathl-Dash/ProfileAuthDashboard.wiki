@@ -46,4 +46,4 @@ docker compose up -d
 Para fazer uso da API acesse `localhost` na porta `8000`. A API possui `swagger`, para acesso utilize o enpoint de final `swagger/schema/`
 *Link completo* `localhost:8000/swagger/schema/`
 
-Para informação completa sobre, acesse o manual da wiki[Endpoints ProfileDash]
+Para informação completa sobre, acesse o manual da wiki[Endpoints ProfileDash](https://github.com/Heathl-Dash/ProfileAuthDashboard/wiki/Endpoints-ProfileDash)
