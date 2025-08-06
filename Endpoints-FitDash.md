@@ -83,6 +83,10 @@ JSON
 
 Saida (200 ok)
 
+**Erros**
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
+
 `PATCH /fitdata/{fitdata_id}/`
 atualiza um objeto especifico fitdata
 - **Descrição:** consulta o banco de dados, atualizando os dados de um objeto fitdata, o objeto é pego pelo valor de id e atualizado se, e somente se pertencer ao usuario logado
@@ -101,11 +105,19 @@ JSON
 
 Saída (200 ok)
 
+**Erros**
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 `DELETE /fitdata/{fitdata_id}/`
 deleta um objeto especifico fitdata
 - **Descrição:** consulta o banco de dados, deletando um objeto fitdata, o objeto é pego pelo valor de id e é deletado se, e somente se pertencer ao usuário logado.
-Saída (sem retorno)
+Saída (204 No Content)
+não retorna nada
+
+**Erros**
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 ## Habits
 Endpoints para gerenciar os hábitos de um usuário.
@@ -202,7 +214,8 @@ Obtém um hábito específico por ID.
 
 **Erros:**
 
-404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}`
 
@@ -230,7 +243,8 @@ Retorna o objeto HabitRead do hábito atualizado.
 
 **Erros:**
 
-404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 `DELETE /habits/{habit_id}`
 
@@ -248,7 +262,8 @@ Retorna uma resposta vazia.
 
 **Erros:**
 
-404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}/add-positive-counter`
 
@@ -266,9 +281,9 @@ Retorna o objeto HabitRead do hábito com o contador atualizado.
 
 **Erros:**
 
-400 Bad Request: Se o hábito não estiver marcado como positivo ou misto.
-
-404 Not Found: Se o hábito não for encontrado ou não pertencer ao usuário.
+-400 Bad Request: o hábito deve ser positivo, negativo ou misto.
+-404 Not Found: Se o hábito não for encontrado 
+-403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}/add-negative-counter`
 
