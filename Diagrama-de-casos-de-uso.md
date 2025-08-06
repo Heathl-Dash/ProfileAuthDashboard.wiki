@@ -1,0 +1,1 @@
+![Casos de uso](https://github.com/Heathl-Dash/ProfileAuthDashboard/blob/develop/C4/New_Diagram.png)
