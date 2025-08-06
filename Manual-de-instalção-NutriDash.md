@@ -10,7 +10,7 @@ Para a comunicação entre os demais componentes dos sistemas é necessário que
 docker create network gateway-shared-net
 docker create network rabbit-MQ-extern-network 
 ```
-> OBS: Se já tiver configurado essas redes na instalção das outras API's, esse passo não é necessário.
+> OBS: Se já tiver configurado essas redes na instalção das outras API's do HealthDash, ignore essa etapa.
 ### Conteinerização
 Para a criação dos contêineres rode o seguinte comando.
 ```
