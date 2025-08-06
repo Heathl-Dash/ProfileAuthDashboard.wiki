@@ -84,7 +84,9 @@ JSON
 Saida (200 ok)
 
 **Erros**
+
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `PATCH /fitdata/{fitdata_id}/`
@@ -106,7 +108,9 @@ JSON
 Saída (200 ok)
 
 **Erros**
+
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `DELETE /fitdata/{fitdata_id}/`
@@ -116,7 +120,9 @@ Saída (204 No Content)
 não retorna nada
 
 **Erros**
+
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 ## Habits
@@ -215,6 +221,7 @@ Obtém um hábito específico por ID.
 **Erros:**
 
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}`
@@ -244,6 +251,7 @@ Retorna o objeto HabitRead do hábito atualizado.
 **Erros:**
 
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `DELETE /habits/{habit_id}`
@@ -263,6 +271,7 @@ Retorna uma resposta vazia.
 **Erros:**
 
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}/add-positive-counter`
@@ -282,7 +291,9 @@ Retorna o objeto HabitRead do hábito com o contador atualizado.
 **Erros:**
 
 -400 Bad Request: o hábito deve ser positivo, negativo ou misto.
+
 -404 Not Found: Se o hábito não for encontrado 
+
 -403 se o hábito não pertencer ao usuário.
 
 `PATCH /habits/{habit_id}/add-negative-counter`
