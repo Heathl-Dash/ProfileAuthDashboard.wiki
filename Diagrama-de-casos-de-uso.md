@@ -1,1 +1,1 @@
-![Casos de uso](https://github.com/Heathl-Dash/ProfileAuthDashboard/blob/develop/diagrama/casos_de_uso.png)
+![Casos de uso](https://github.com/Heathl-Dash/ProfileAuthDashboard/blob/develop/diagramas/casos_de_uso.png)
